@@ -6,15 +6,19 @@
 
 using namespace std;
 
+const char ADD = '+';
+const char SUB = '-';
+const char MUL = '*';
+
 
 
 int calculate(int n1, int n2, char op)
 {
-    if (op == '+')
+    if (op == ADD)
         return n1 + n2;
-    if (op == '-')
+    if (op == SUB)
         return n1 - n2;
-    if (op == '*')
+    if (op == MUL)
         return n1 * n2;
     return 0;
 }
@@ -33,7 +37,7 @@ set<int> computeDistinctResult(const string &expression, int start, int end)
     for (int i = start; i <= end; i++)
     {
         char op = expression[i];
-        if (op == '+' || op == '-' || op == '*')
+        if (op == ADD || op == SUB || op == MUL)
         {
             set<int> leftComputation = computeDistinctResult(expression, start, i - 1);
             set<int> rightComputation = computeDistinctResult(expression, i + 1, end);
